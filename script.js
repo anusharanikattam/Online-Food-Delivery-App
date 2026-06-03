@@ -18,16 +18,75 @@ function addToCart(item, price){
 }
 
 function placeOrder(){
+
   if(total === 0){
     alert("Cart is empty!");
     return;
   }
 
-  alert("Order placed successfully! ₹" + total);
+  alert("Order placed successfully ✅");
 
   document.getElementById("cartItems").innerHTML = "";
   document.getElementById("total").innerText = 0;
+
   total = 0;
+
+  showSection("orders");
+
+  startDeliveryTracking();
+function startDeliveryTracking(){
+
+  const orderBox = document.getElementById("orderBox");
+
+  orderBox.innerHTML = `
+    <div class="order-card">
+
+      <h3>🍔 Food Order</h3>
+
+      <p class="status" id="status">
+        Preparing Food 🍳
+      </p>
+
+      <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+    </div>
+  `;
+
+  const progressBar = document.getElementById("progressBar");
+  const status = document.getElementById("status");
+
+  let progress = 0;
+
+  const stages = [
+    "Preparing Food 🍳",
+    "Packed 📦",
+    "Out For Delivery 🚚",
+    "Delivered ✅"
+  ];
+
+  let step = 0;
+
+  const interval = setInterval(() => {
+
+    progress += 25;
+
+    progressBar.style.width = progress + "%";
+
+    if(step < stages.length){
+      status.innerText = stages[step];
+      step++;
+    }
+
+    if(progress >= 100){
+      clearInterval(interval);
+      status.innerText = "Delivered ✅";
+    }
+
+  }, 3000);
+
+}
 }
 
 /* ================= FOOD DATA (WITH CATEGORY FIXED) ================= */
