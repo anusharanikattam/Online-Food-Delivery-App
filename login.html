@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FoodTime Login</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Segoe UI,sans-serif;
+        }
+
+        body{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            background:linear-gradient(135deg,#0d6b5f,#14b8a6);
+        }
+
+        .login-box{
+            background:white;
+            padding:40px;
+            width:350px;
+            border-radius:15px;
+            text-align:center;
+        }
+
+        h2{
+            margin-bottom:20px;
+            color:#0d6b5f;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            margin:10px 0;
+            border:1px solid #ccc;
+            border-radius:8px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#0d6b5f;
+            color:white;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#09574e;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <h2>FoodTime Login</h2>
+
+    <input type="text" id="username" placeholder="Username">
+
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+</div>
+
+<script>
+function login(){
+
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if(user==="admin" && pass==="1234"){
+        window.location.href="index.html";
+    }else{
+        alert("Invalid Username or Password");
+    }
+}
+</script>
+
+</body>
+</html>

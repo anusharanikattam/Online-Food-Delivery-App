@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodTime - Food Delivery App</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <h2>🍔 FoodTime</h2>
+
+  <ul>
+    <li onclick="showSection('home')"><i class="fa fa-house"></i> Home</li>
+    <li onclick="showSection('restaurants')"><i class="fa fa-utensils"></i> Restaurants</li>
+    <li onclick="showSection('orders')"><i class="fa fa-box"></i> Orders</li>
+    <li onclick="showSection('wallet')"><i class="fa fa-wallet"></i> Wallet</li>
+    <li onclick="showSection('contact')"><i class="fa fa-phone"></i> Contact</li>
+    <li onclick="logout()"><i class="fa fa-right-from-bracket"></i> Logout</li>
+  </ul>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- HOME -->
+<section id="home" class="page active">
+
+<header>
+  <input type="text" placeholder="Search food...">
+  <h3>Welcome 👋 Anusha</h3>
+</header>
+
+<!-- CATEGORY -->
+<div class="categories">
+  <button onclick="filterFood('all')">All</button>
+  <button onclick="filterFood('veg')">Veg</button>
+  <button onclick="filterFood('nonveg')">Non Veg</button>
+  <button onclick="filterFood('drinks')">Drinks</button>
+  <button onclick="filterFood('desserts')">Desserts</button>
+</div>
+
+<!-- FOOD GRID -->
+<div class="foods" id="homeFoods"></div>
+
+</section>
+
+<!-- RESTAURANTS -->
+<section id="restaurants" class="page"></section>
+
+<!-- ORDERS -->
+<section id="orders" class="page">
+<h2>📦 Orders</h2>
+<p>No orders yet.</p>
+</section>
+
+<!-- WALLET -->
+<section id="wallet" class="page">
+<h2>💳 Wallet</h2>
+<p>Balance: ₹0</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="page">
+<h2>📞 Contact</h2>
+<p>Email: foodtime@gmail.com</p>
+<p>Phone: +91 98765 43210</p>
+<br>
+<h3>Created by Anusha Rani (AI & DS)</h3>
+</section>
+
+</main>
+
+<!-- CART -->
+<aside class="cart">
+<h2>Your Cart</h2>
+<ul id="cartItems"></ul>
+<h3>Total ₹<span id="total">0</span></h3>
+<button onclick="placeOrder()">Place Order</button>
+</aside>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
